@@ -191,7 +191,8 @@ type CachedToken = { idToken: string; refreshToken?: string; expiresAt: Date };
 let tokenCache: CachedToken | null = null;
 let tokenPromise: Promise<string> | null = null;
 
-const REFRESH_SKEW_MS = 5 * 60 * 1000;
+// Token lives 60 min; refresh at ~50 min (bKash advice: 45-50) to avoid expiry-time failures.
+const REFRESH_SKEW_MS = 10 * 60 * 1000;
 const REQUEST_TIMEOUT_MS = 30_000;
 
 // Rate limit protection: Max 2 Grant Token calls per 60 minutes
